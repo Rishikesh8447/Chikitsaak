@@ -136,3 +136,16 @@ test("canonical is scoped to public homepage and authenticated dashboard is noin
   assert.match(pageSource, /user\?\.role === "PATIENT"[\s\S]*?robots:\s*PRIVATE_NOINDEX_ROBOTS/);
   assert.match(pageSource, /canonical:\s*"\/"/);
 });
+
+test("homepage meta description length is 150-160 characters and header logo has non-empty alt", async () => {
+  const [{ DEFAULT_DESCRIPTION }, headerSource] = await Promise.all([
+    loadModule("lib/seo.js"),
+    readFile(join(root, "components/header.jsx"), "utf8"),
+  ]);
+
+  assert.ok(
+    DEFAULT_DESCRIPTION.length >= 150 && DEFAULT_DESCRIPTION.length <= 160,
+    `Expected DEFAULT_DESCRIPTION length 150-160, got ${DEFAULT_DESCRIPTION.length}`
+  );
+  assert.match(headerSource, /src="\/chikitsaak-full-logo\.png"\s+alt="Chikitsaak"/);
+});
