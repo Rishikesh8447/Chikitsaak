@@ -29,7 +29,7 @@ export function PublicLandingView() {
             </h1>
 
             <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
-              {t("landing.heroSubtitle", "Connect with verified doctors, book accredited laboratory tests, and keep your entire medical journey in one private, beautifully organized place.")}
+              {t("landing.heroSubtitle", "Connect with verified doctors, book diagnostic laboratory tests, and keep your entire medical journey in one private, beautifully organized place.")}
             </p>
 
             {/* Quick Care Search Bar */}
@@ -59,11 +59,11 @@ export function PublicLandingView() {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Check className="size-3.5 text-primary" />
-                {t("landing.trustLabs", "NABL-Accredited Labs")}
+                {t("landing.trustLabs", "Verified Partner Labs")}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Check className="size-3.5 text-primary" />
-                {t("landing.trustRecords", "Encrypted Health Records")}
+                {t("landing.trustRecords", "Private Health Records")}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Check className="size-3.5 text-primary" />
@@ -123,7 +123,7 @@ export function PublicLandingView() {
                 {t("landing.pillar1Title", "Specialist Consultations")}
               </CardTitle>
               <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-                {t("landing.pillar1Desc", "Connect with board-certified physicians for dedicated 20-minute video visits or scheduled in-clinic examinations with clear fees and zero hidden charges.")}
+                {t("landing.pillar1Desc", "Connect with verified doctors for dedicated 20-minute video visits or scheduled in-clinic examinations with clear fees and zero hidden charges.")}
               </p>
             </div>
             <div className="mt-6 pt-4">
@@ -143,7 +143,7 @@ export function PublicLandingView() {
                 {t("landing.pillar2Title", "Laboratory Diagnostics")}
               </CardTitle>
               <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-                {t("landing.pillar2Desc", "Book verified diagnostic blood tests, health panels, and pathology screening directly. Review results online as soon as certified by the laboratory.")}
+                {t("landing.pillar2Desc", "Book diagnostic blood tests, health panels, and pathology screening through verified partner laboratories. Review results online as soon as uploaded by the laboratory.")}
               </p>
             </div>
             <div className="mt-6 pt-4">

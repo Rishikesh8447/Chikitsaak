@@ -59,6 +59,23 @@ test("lib/seo.js generates accurate Organization, WebSite, and FAQPage structure
   assert.doesNotMatch(serialized, /NABL|board-certified|encrypted/i);
 });
 
+test("public landing view and dictionary avoid unsupported medical or accreditation claims", async () => {
+  const [landingSource, { DICTIONARY }] = await Promise.all([
+    readFile(join(root, "components/public-landing-view.jsx"), "utf8"),
+    loadModule("lib/i18n/dictionary.js"),
+  ]);
+
+  assert.doesNotMatch(landingSource, /NABL|board-certified|Encrypted Health Records|Accredited Healthcare|accredited laboratory|certified by the laboratory/i);
+  assert.match(landingSource, /Verified Partner Labs/);
+  assert.match(landingSource, /Private Health Records/);
+
+  const publicLandingCopy = JSON.stringify({
+    en: DICTIONARY.en.landing,
+    hi: DICTIONARY.hi.landing,
+  });
+  assert.doesNotMatch(publicLandingCopy, /NABL|board-certified|Encrypted Health Records|Accredited Healthcare|accredited laboratory|certified by the laboratory|मान्यता प्राप्त स्वास्थ्य सेवा|मान्यता प्राप्त लैब|लैब से प्रमाणित/);
+});
+
 test("proxy.js excludes robots.txt and sitemap.xml from Clerk while keeping protected routes authenticated", async () => {
   const proxy = await readFile(join(root, "proxy.js"), "utf8");
 
