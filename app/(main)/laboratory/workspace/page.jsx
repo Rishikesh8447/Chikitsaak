@@ -16,6 +16,13 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { PageHeader } from "@/components/page-header";
+import { PRIVATE_NOINDEX_ROBOTS } from "@/lib/seo";
+
+export const metadata = {
+  title: "Laboratory Workspace",
+  description: "Manage diagnostic test offerings and laboratory orders on Chikitsaak.",
+  robots: PRIVATE_NOINDEX_ROBOTS,
+};
 import { formatLabUtc } from "@/lib/lab-date-time.mjs";
 import {
   LaboratoryApplicationForm,

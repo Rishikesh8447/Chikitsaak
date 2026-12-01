@@ -1,6 +1,9 @@
+import { PRIVATE_NOINDEX_ROBOTS } from "@/lib/seo";
+
 export const metadata = {
-  title: "Doctor workspace | Chikitsaak",
+  title: "Doctor Workspace",
   description: "Manage consultations, availability, and practice earnings.",
+  robots: PRIVATE_NOINDEX_ROBOTS,
 };
 
 export default async function DoctorDashboardLayout({ children }) {

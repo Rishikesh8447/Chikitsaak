@@ -3,10 +3,12 @@ import { getCurrentUser } from "@/actions/onboarding";
 import { getAvailablePharmacyProducts, getPatientDispensingRequests } from "@/actions/pharmacy";
 import { getMyMedicalRecords } from "@/actions/medical";
 import { PatientPharmacyView } from "@/components/patient-pharmacy-view";
+import { PRIVATE_NOINDEX_ROBOTS } from "@/lib/seo";
 
 export const metadata = {
-  title: "Pharmacy & Prescriptions — Chikitsaak",
+  title: "Pharmacy & Prescriptions",
   description: "Browse verified medicines, review consultation prescriptions, and arrange dispensing.",
+  robots: PRIVATE_NOINDEX_ROBOTS,
 };
 
 export default async function PatientPharmacyPage() {

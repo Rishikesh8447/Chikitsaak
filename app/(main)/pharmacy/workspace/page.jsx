@@ -18,6 +18,13 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { PageHeader } from "@/components/page-header";
+import { PRIVATE_NOINDEX_ROBOTS } from "@/lib/seo";
+
+export const metadata = {
+  title: "Pharmacy Workspace",
+  description: "Manage pharmacy catalog, inventory, and dispensing requests on Chikitsaak.",
+  robots: PRIVATE_NOINDEX_ROBOTS,
+};
 import { getCurrentUser } from "@/actions/onboarding";
 import { getPharmacyWorkspace, getPharmacyDispensingRequests } from "@/actions/pharmacy";
 import { measureServerTiming } from "@/lib/server-timing.mjs";

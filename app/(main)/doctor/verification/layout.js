@@ -1,6 +1,9 @@
+import { PRIVATE_NOINDEX_ROBOTS } from "@/lib/seo";
+
 export const metadata = {
-  title: "Doctor verification | Chikitsaak",
+  title: "Doctor Verification",
   description: "Track your professional profile verification status.",
+  robots: PRIVATE_NOINDEX_ROBOTS,
 };
 
 export default async function DoctorDashboardLayout({ children }) {

@@ -4,10 +4,12 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AlertCircle, Users, CreditCard, BarChart3, ShieldCheck } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { AdminLabNavLink, AdminPharmacyNavLink, AdminTabsRoot } from "./_components/admin-tabs-root";
+import { PRIVATE_NOINDEX_ROBOTS } from "@/lib/seo";
 
 export const metadata = {
-  title: "Administration | Chikitsaak",
+  title: "Administration",
   description: "Review doctor applications and manage platform operations.",
+  robots: PRIVATE_NOINDEX_ROBOTS,
 };
 
 export default async function AdminLayout({ children }) {

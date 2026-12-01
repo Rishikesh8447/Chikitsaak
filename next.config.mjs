@@ -22,6 +22,23 @@ function getContentSecurityPolicy() {
 }
 
 /** @type {import('next').NextConfig} */
+const NOINDEX_HEADER_ROUTES = [
+  "/admin/:path*",
+  "/doctor/:path*",
+  "/doctors/:path*",
+  "/onboarding/:path*",
+  "/appointments/:path*",
+  "/medical-records/:path*",
+  "/video-call/:path*",
+  "/laboratory/:path*",
+  "/pharmacy/:path*",
+  "/contact-support/:path*",
+  "/sign-in/:path*",
+  "/sign-up/:path*",
+  "/api/:path*",
+  "/offline.html",
+];
+
 const nextConfig = {
   devIndicators: false,
   async headers() {
@@ -39,6 +56,10 @@ const nextConfig = {
             : []),
         ],
       },
+      ...NOINDEX_HEADER_ROUTES.map((source) => ({
+        source,
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }],
+      })),
     ];
   },
   images: {

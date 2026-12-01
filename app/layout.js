@@ -10,14 +10,63 @@ import { OfflineIndicator } from "@/components/offline-indicator";
 import { PwaInstallPrompt } from "@/components/pwa-install-prompt";
 import { LanguageProvider } from "@/components/language-provider";
 import { FooterContent } from "@/components/language-toggle";
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 export const metadata = {
-  title: "Chikitsaak — Care, Connected",
-  description: "Private, considered healthcare: connect with verified doctors, book diagnostics, and manage your health journey.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: DEFAULT_TITLE,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: DEFAULT_DESCRIPTION,
+  applicationName: SITE_NAME,
+  keywords: [
+    "Chikitsaak",
+    "chikitsaak.in",
+    "online doctor consultation",
+    "telemedicine platform",
+    "verified doctors",
+    "diagnostic laboratory booking",
+    "digital prescriptions",
+    "medical records",
+  ],
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: SITE_NAME,
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: [
+      {
+        url: "/banner2.png",
+        alt: "Chikitsaak — Verified Doctors, Lab Diagnostics & Connected Care",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+    images: ["/banner2.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  ...(process.env.GOOGLE_SITE_VERIFICATION
+    ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } }
+    : {}),
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
-    title: "Chikitsaak",
+    title: SITE_NAME,
     statusBarStyle: "default",
   },
 };

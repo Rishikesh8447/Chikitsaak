@@ -1,9 +1,11 @@
 import { getCurrentUser } from "@/actions/onboarding";
 import { redirect } from "next/navigation";
+import { PRIVATE_NOINDEX_ROBOTS } from "@/lib/seo";
 
 export const metadata = {
-  title: "Onboarding - Chikitsaak",
+  title: "Onboarding",
   description: "Complete your profile to get started with Chikitsaak",
+  robots: PRIVATE_NOINDEX_ROBOTS,
 };
 
 export default async function OnboardingLayout({ children }) {

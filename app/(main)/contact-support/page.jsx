@@ -4,6 +4,13 @@ import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/page-header";
 import { getCurrentUser } from "@/actions/onboarding";
 import { redirect } from "next/navigation";
+import { PRIVATE_NOINDEX_ROBOTS } from "@/lib/seo";
+
+export const metadata = {
+  title: "Verification Support",
+  description: "Guidance for doctors waiting on an application review.",
+  robots: PRIVATE_NOINDEX_ROBOTS,
+};
 
 export default async function ContactSupportPage() {
   const user = await getCurrentUser();

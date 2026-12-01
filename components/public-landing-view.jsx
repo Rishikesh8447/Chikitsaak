@@ -20,7 +20,7 @@ export function PublicLandingView() {
           <div className="max-w-2xl">
             <Badge variant="outline" className="mb-5 gap-1.5 border-primary/20 bg-primary/5 px-3 py-1.5 text-xs text-primary">
               <ShieldCheck className="size-3.5" />
-              <span>{t("landing.heroBadge", "Accredited Healthcare & Telemedicine")}</span>
+              <span>Chikitsaak · {t("landing.heroBadge", "Digital Healthcare & Telemedicine")}</span>
             </Badge>
 
             <h1 className="text-4xl font-semibold leading-[1.12] tracking-tight text-foreground sm:text-5xl lg:text-[3.5rem]">
@@ -40,7 +40,7 @@ export function PublicLandingView() {
             {/* Quick Specialty Pill Navigation */}
             <div className="mt-5 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
               <span className="font-medium text-foreground">{t("landing.featuredCare", "Featured care:")}</span>
-              {["Cardiology", "Dermatology", "Pediatrics", "Gynecology", "Orthopedics"].map((spec) => (
+              {["Cardiology", "Dermatology", "Pediatrics", "Obstetrics & Gynecology", "Orthopedics"].map((spec) => (
                 <Link
                   key={spec}
                   href={`/doctors/${encodeURIComponent(spec)}`}
@@ -172,6 +172,37 @@ export function PublicLandingView() {
               </Link>
             </div>
           </Card>
+        </div>
+      </section>
+
+      {/* About & Frequently Asked Questions */}
+      <section className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:py-12">
+        <div className="mb-8 max-w-2xl">
+          <Badge variant="outline" className="mb-2 text-xs text-primary">
+            {t("landing.faqBadge", "About Chikitsaak")}
+          </Badge>
+          <h2 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+            {t("landing.faqTitle", "Frequently asked questions")}
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+            {t(
+              "landing.faqSubtitle",
+              "Learn how Chikitsaak connects patients with verified doctors, diagnostic laboratories, and partner pharmacies."
+            )}
+          </p>
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-2">
+          {[1, 2, 3, 4].map((index) => (
+            <Card key={index} className="card-vessel p-5">
+              <h3 className="text-base font-semibold text-foreground">
+                {t(`landing.faq${index}Question`)}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {t(`landing.faq${index}Answer`)}
+              </p>
+            </Card>
+          ))}
         </div>
       </section>
 

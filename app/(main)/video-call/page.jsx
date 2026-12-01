@@ -1,5 +1,12 @@
 import VideoCall, { VideoCallUnavailable } from "./_components/video-call";
 import { getVideoCallCredentials } from "@/actions/appointments";
+import { PRIVATE_NOINDEX_ROBOTS } from "@/lib/seo";
+
+export const metadata = {
+  title: "Video Consultation",
+  description: "Secure video consultation room.",
+  robots: PRIVATE_NOINDEX_ROBOTS,
+};
 
 export default async function VideoCallPage({ searchParams }) {
   const params = await searchParams;

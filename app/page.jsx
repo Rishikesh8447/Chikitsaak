@@ -2,6 +2,28 @@ import { checkUser } from "@/lib/checkUser";
 import { getPatientDashboardSummary } from "@/actions/patient-dashboard";
 import { PatientCareHub } from "@/components/patient-care-hub";
 import { PublicLandingView } from "@/components/public-landing-view";
+import { PublicStructuredData } from "@/components/structured-data";
+import { PRIVATE_NOINDEX_ROBOTS, SITE_URL } from "@/lib/seo";
+
+export async function generateMetadata() {
+  const user = await checkUser();
+
+  if (user?.role === "PATIENT") {
+    return {
+      title: "Patient Care Hub",
+      robots: PRIVATE_NOINDEX_ROBOTS,
+    };
+  }
+
+  return {
+    alternates: {
+      canonical: "/",
+    },
+    openGraph: {
+      url: SITE_URL,
+    },
+  };
+}
 
 export default async function Home() {
   const user = await checkUser();
@@ -24,6 +46,7 @@ export default async function Home() {
   // Public/Guest Vessel Clinics-inspired healthcare experience
   return (
     <main className="min-h-dvh">
+      <PublicStructuredData />
       <PublicLandingView />
     </main>
   );

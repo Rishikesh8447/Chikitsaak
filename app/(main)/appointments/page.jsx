@@ -3,10 +3,12 @@ import { getCurrentUser } from "@/actions/onboarding";
 import { getPatientAnalytics } from "@/actions/analytics";
 import { redirect } from "next/navigation";
 import { PatientAppointmentsView } from "@/components/patient-appointments-view";
+import { PRIVATE_NOINDEX_ROBOTS } from "@/lib/seo";
 
 export const metadata = {
-  title: "My Consultations & Appointments — Chikitsaak",
+  title: "My Consultations & Appointments",
   description: "Review scheduled doctor visits, join secure video consultations, and manage your health schedule.",
+  robots: PRIVATE_NOINDEX_ROBOTS,
 };
 
 export default async function PatientAppointmentsPage({ searchParams }) {
